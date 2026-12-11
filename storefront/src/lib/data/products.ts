@@ -1,4 +1,4 @@
-import { sdk } from "@lib/config"
+import { catalogFetch, REVALIDATE } from "./catalog-fetch"
 import { HttpTypes } from "@medusajs/types"
 import { cache } from "react"
 import { getRegion } from "./regions"
@@ -12,32 +12,30 @@ export const getProductsById = cache(async function ({
   ids: string[]
   regionId: string
 }) {
-  return sdk.store.product
-    .list(
-      {
-        id: ids,
-        region_id: regionId,
-        fields: "*variants.calculated_price,+variants.inventory_quantity",
-      },
-      { next: { tags: ["products"] } }
-    )
-    .then(({ products }) => products)
+  return catalogFetch<HttpTypes.StoreProductListResponse>(
+    "/store/products",
+    {
+      id: ids,
+      region_id: regionId,
+      fields: "*variants.calculated_price,+variants.inventory_quantity",
+    },
+    { tags: ["products"], revalidate: REVALIDATE.products }
+  ).then(({ products }) => products)
 })
 
 export const getProductByHandle = cache(async function (
   handle: string,
   regionId: string
 ) {
-  return sdk.store.product
-    .list(
-      {
-        handle,
-        region_id: regionId,
-        fields: "*variants.calculated_price,+variants.inventory_quantity",
-      },
-      { next: { tags: ["products"] } }
-    )
-    .then(({ products }) => products[0])
+  return catalogFetch<HttpTypes.StoreProductListResponse>(
+    "/store/products",
+    {
+      handle,
+      region_id: regionId,
+      fields: "*variants.calculated_price,+variants.inventory_quantity",
+    },
+    { tags: ["products"], revalidate: REVALIDATE.products }
+  ).then(({ products }) => products[0])
 })
 
 export const getProductsList = cache(async function ({
@@ -64,19 +62,18 @@ export const getProductsList = cache(async function ({
       nextPage: null,
     }
   }
-  return sdk.store.product
-    .list(
-      {
-        limit,
-        offset,
-        region_id: region.id,
-        // OPTIMIZACIÓN: Solo cargar campos esenciales para reducir memoria
-        fields: queryParams?.fields || "id,title,handle,thumbnail,variants.calculated_price",
-        ...queryParams,
-      },
-      { next: { tags: ["products"] } }
-    )
-    .then(({ products, count }) => {
+  return catalogFetch<HttpTypes.StoreProductListResponse>(
+    "/store/products",
+    {
+      limit,
+      offset,
+      region_id: region.id,
+      // OPTIMIZACIÓN: Solo cargar campos esenciales para reducir memoria
+      fields: queryParams?.fields || "id,title,handle,thumbnail,variants.calculated_price",
+      ...queryParams,
+    },
+    { tags: ["products"], revalidate: REVALIDATE.products }
+  ).then(({ products, count }) => {
       const nextPage = count > offset + limit ? pageParam + 1 : null
 
       return {

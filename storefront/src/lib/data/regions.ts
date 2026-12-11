@@ -1,18 +1,24 @@
-import { sdk } from "@lib/config"
+import { catalogFetch, REVALIDATE } from "./catalog-fetch"
 import medusaError from "@lib/util/medusa-error"
 import { cache } from "react"
 import { HttpTypes } from "@medusajs/types"
 
 export const listRegions = cache(async function () {
-  return sdk.store.region
-    .list({}, { next: { tags: ["regions"] } })
+  return catalogFetch<HttpTypes.StoreRegionListResponse>(
+    "/store/regions",
+    {},
+    { tags: ["regions"], revalidate: REVALIDATE.regions }
+  )
     .then(({ regions }) => regions)
     .catch(medusaError)
 })
 
 export const retrieveRegion = cache(async function (id: string) {
-  return sdk.store.region
-    .retrieve(id, {}, { next: { tags: ["regions"] } })
+  return catalogFetch<HttpTypes.StoreRegionResponse>(
+    `/store/regions/${id}`,
+    {},
+    { tags: ["regions"], revalidate: REVALIDATE.regions }
+  )
     .then(({ region }) => region)
     .catch(medusaError)
 })
