@@ -4,6 +4,7 @@ import { cache } from "react"
 import { getRegion } from "./regions"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import { sortProducts } from "@lib/util/sort-products"
+import { isGiftOnlyProduct } from "@lib/util/gift-product"
 
 export const getProductsById = cache(async function ({
   ids,
@@ -35,7 +36,9 @@ export const getProductByHandle = cache(async function (
       fields: "*variants.calculated_price,+variants.inventory_quantity",
     },
     { tags: ["products"], revalidate: REVALIDATE.products }
-  ).then(({ products }) => products[0])
+  ).then(({ products }) =>
+    products[0] && !isGiftOnlyProduct(products[0].id) ? products[0] : undefined
+  )
 })
 
 export const getProductsList = cache(async function ({
@@ -73,7 +76,9 @@ export const getProductsList = cache(async function ({
       ...queryParams,
     },
     { tags: ["products"], revalidate: REVALIDATE.products }
-  ).then(({ products, count }) => {
+  ).then(({ products: all, count: total }) => {
+      const products = all.filter((p) => !isGiftOnlyProduct(p.id))
+      const count = total - (all.length - products.length)
       const nextPage = count > offset + limit ? pageParam + 1 : null
 
       return {

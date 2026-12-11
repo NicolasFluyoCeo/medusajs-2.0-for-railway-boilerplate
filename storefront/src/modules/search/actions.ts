@@ -2,6 +2,7 @@
 
 import { HttpTypes } from "@medusajs/types"
 import { catalogFetch } from "@lib/data/catalog-fetch"
+import { isGiftOnlyProduct } from "@lib/util/gift-product"
 
 export type SearchHit = {
   objectID: string
@@ -23,11 +24,13 @@ export async function search(query: string): Promise<SearchHit[]> {
     { tags: ["products"], revalidate: 60 }
   )
 
-  return products.map((p) => ({
-    objectID: p.id,
-    id: p.id,
-    title: p.title,
-    handle: p.handle,
-    thumbnail: p.thumbnail,
-  }))
+  return products
+    .filter((p) => !isGiftOnlyProduct(p.id))
+    .map((p) => ({
+      objectID: p.id,
+      id: p.id,
+      title: p.title,
+      handle: p.handle,
+      thumbnail: p.thumbnail,
+    }))
 }

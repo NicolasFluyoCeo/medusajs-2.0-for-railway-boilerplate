@@ -56,13 +56,11 @@ export async function syncGiftItems(cartId: string) {
     const triggerLines = items.filter(
       (i) => isTrigger(i.product_id) && !isGiftItem(i)
     )
-    // While the trigger is in the cart, every unit of the gift product is
-    // managed here: the promotion makes all of them free, so extra units the
-    // customer added from the catalog are replaced by the correct gift lines.
+    // The gift product is gift-only: every unit of it in the cart is managed
+    // here, so it can't be bought on its own (lines without a trigger are
+    // removed, extra units are replaced by the correct gift lines).
     const giftLines = items.filter(
-      (i) =>
-        isGiftItem(i) ||
-        (triggerLines.length > 0 && i.product_id === giftProductId)
+      (i) => isGiftItem(i) || i.product_id === giftProductId
     )
 
     const desired = triggerLines.length
