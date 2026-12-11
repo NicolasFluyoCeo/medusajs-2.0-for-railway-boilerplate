@@ -5,24 +5,39 @@ import { useRouter } from "next/navigation"
 import Image from "next/image"
 type SignupPopupProps = {
   countryCode: string
-  isLoggedIn: boolean
 }
 
-const SignupPopup: React.FC<SignupPopupProps> = ({ countryCode, isLoggedIn }) => {
+/** True when a customer session exists; checked in the browser so the
+ * home page doesn't need a per-request customer lookup on the server. */
+async function isCustomerLoggedIn() {
+  try {
+    const res = await fetch("/api/customers/me", { cache: "no-store" })
+    if (!res.ok) return false
+    const { customer } = await res.json()
+    return !!customer
+  } catch {
+    return false
+  }
+}
+
+const SignupPopup: React.FC<SignupPopupProps> = ({ countryCode }) => {
   const [isOpen, setIsOpen] = useState(false)
   const router = useRouter()
 
   useEffect(() => {
-    // Only show popup if user is not logged in
-    if (!isLoggedIn) {
-      // Show popup after 5 seconds of landing on the page
-      const timer = setTimeout(() => {
+    // Show popup after 15 seconds on the page, only to logged-out visitors
+    let cancelled = false
+    const timer = setTimeout(async () => {
+      if (!cancelled && !(await isCustomerLoggedIn()) && !cancelled) {
         setIsOpen(true)
-      }, 15000)
+      }
+    }, 15000)
 
-      return () => clearTimeout(timer)
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
     }
-  }, [isLoggedIn])
+  }, [])
 
   const closeModal = () => {
     setIsOpen(false)
@@ -33,11 +48,6 @@ const SignupPopup: React.FC<SignupPopupProps> = ({ countryCode, isLoggedIn }) =>
     sessionStorage.setItem('showRegisterView', 'true')
     router.push(`/${countryCode}/account`)
     closeModal()
-  }
-
-  // Don't render anything if user is logged in
-  if (isLoggedIn) {
-    return null
   }
 
   return (

@@ -32,7 +32,9 @@ const CartDropdown = ({
       return acc + item.quantity
     }, 0) || 0
 
-  const subtotal = cartState?.subtotal ?? 0
+  // Subtotal after discounts (e.g. the free gift), before shipping and taxes
+  const subtotal =
+    (cartState?.subtotal ?? 0) - (cartState?.discount_total ?? 0)
   const itemRef = useRef<number>(totalItems || 0)
 
   const timedOpen = () => {
@@ -136,7 +138,7 @@ const CartDropdown = ({
                                     href={`/products/${item.variant?.product?.handle}`}
                                     data-testid="product-link"
                                   >
-                                    {item.title}
+                                    {item.product_title}
                                   </LocalizedClientLink>
                                 </h3>
                                 <LineItemOptions

@@ -7,7 +7,6 @@ import SaveSpot from "@modules/home/components/save-spot"
 import SignupPopup from "@modules/home/components/signup-popup"
 import { getCollectionsWithProducts } from "@lib/data/collections"
 import { getRegion } from "@lib/data/regions"
-import { getCustomer } from "@lib/data/customer"
 
 export const metadata: Metadata = {
   title: "NG Soccer Gloves - Professional Goalkeeper Equipment",
@@ -21,8 +20,6 @@ export default async function Home(props: {
   const { countryCode } = await props.params
   const collections = await getCollectionsWithProducts(countryCode)
   const region = await getRegion(countryCode)
-  const customer = await getCustomer().catch(() => null)
-  const isLoggedIn = !!customer
 
   if (!collections || !region) {
     return null
@@ -38,7 +35,7 @@ export default async function Home(props: {
         <FeaturedProducts region={region} />
       </div>
       <SaveSpot />
-      <SignupPopup countryCode={countryCode} isLoggedIn={isLoggedIn} />
+      <SignupPopup countryCode={countryCode} />
     </>
   )
 }
