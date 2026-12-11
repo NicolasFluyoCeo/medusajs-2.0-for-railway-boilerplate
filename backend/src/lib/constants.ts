@@ -94,6 +94,17 @@ export const STRIPE_API_KEY = process.env.STRIPE_API_KEY;
 export const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET;
 
 /**
+ * (optional) S3-compatible file storage, e.g. Cloudflare R2. Takes precedence
+ * over MinIO when set. S3_FILE_URL is the public base URL of the bucket.
+ */
+export const S3_FILE_URL = process.env.S3_FILE_URL;
+export const S3_ACCESS_KEY_ID = process.env.S3_ACCESS_KEY_ID;
+export const S3_SECRET_ACCESS_KEY = process.env.S3_SECRET_ACCESS_KEY;
+export const S3_REGION = process.env.S3_REGION || 'auto';
+export const S3_BUCKET = process.env.S3_BUCKET;
+export const S3_ENDPOINT = process.env.S3_ENDPOINT;
+
+/**
  * (optional) Meilisearch configuration
  */
 export const MEILISEARCH_HOST = process.env.MEILISEARCH_HOST;
