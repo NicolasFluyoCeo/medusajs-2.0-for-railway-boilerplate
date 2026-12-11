@@ -8,6 +8,7 @@ import { Fragment, useEffect, useRef, useState } from "react"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import DeleteButton from "@modules/common/components/delete-button"
+import { isGiftItem } from "@lib/util/is-gift-item"
 import LineItemOptions from "@modules/common/components/line-item-options"
 import LineItemPrice from "@modules/common/components/line-item-price"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -149,19 +150,26 @@ const CartDropdown = ({
                                 >
                                   Quantity: {item.quantity}
                                 </span>
+                                {isGiftItem(item) && (
+                                  <span className="text-ui-fg-interactive">
+                                    🎁 Free gift
+                                  </span>
+                                )}
                               </div>
                               <div className="flex justify-end">
                                 <LineItemPrice item={item} style="tight" />
                               </div>
                             </div>
                           </div>
-                          <DeleteButton
-                            id={item.id}
-                            className="mt-1"
-                            data-testid="cart-item-remove-button"
-                          >
-                            Remove
-                          </DeleteButton>
+                          {!isGiftItem(item) && (
+                            <DeleteButton
+                              id={item.id}
+                              className="mt-1"
+                              data-testid="cart-item-remove-button"
+                            >
+                              Remove
+                            </DeleteButton>
+                          )}
                         </div>
                       </div>
                     ))}

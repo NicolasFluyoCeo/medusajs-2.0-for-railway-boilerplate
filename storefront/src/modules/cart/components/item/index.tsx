@@ -3,6 +3,7 @@
 import { Table, Text, clx } from "@medusajs/ui"
 
 import { updateLineItem } from "@lib/data/cart"
+import { isGiftItem } from "@lib/util/is-gift-item"
 import { HttpTypes } from "@medusajs/types"
 import CartItemSelect from "@modules/cart/components/cart-item-select"
 import ErrorMessage from "@modules/checkout/components/error-message"
@@ -25,6 +26,7 @@ const Item = ({ item, type = "full" }: ItemProps) => {
   const [error, setError] = useState<string | null>(null)
 
   const { handle } = item.variant?.product ?? {}
+  const isGift = isGiftItem(item)
 
   const changeQuantity = async (quantity: number) => {
     setError(null)
@@ -72,9 +74,22 @@ const Item = ({ item, type = "full" }: ItemProps) => {
           {item.product_title}
         </Text>
         <LineItemOptions variant={item.variant} data-testid="product-variant" />
+        {isGift && (
+          <Text className="txt-small-plus text-ui-fg-interactive">
+            🎁 Free gift
+          </Text>
+        )}
       </Table.Cell>
 
-      {type === "full" && (
+      {type === "full" && isGift && (
+        <Table.Cell>
+          <Text className="txt-medium text-ui-fg-subtle w-28">
+            Qty {item.quantity}
+          </Text>
+        </Table.Cell>
+      )}
+
+      {type === "full" && !isGift && (
         <Table.Cell>
           <div className="flex gap-2 items-center w-28">
             <DeleteButton id={item.id} data-testid="product-delete-button" />

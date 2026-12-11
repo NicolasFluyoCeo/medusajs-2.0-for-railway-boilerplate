@@ -7,6 +7,7 @@ import { omit } from "lodash"
 import { revalidateTag } from "next/cache"
 import { redirect } from "next/navigation"
 import { getAuthHeaders, getCartId, removeCartId, setCartId } from "./cookies"
+import { syncGiftItems } from "./gift-promo"
 import { getProductsById } from "./products"
 import { getRegion } from "./regions"
 
@@ -99,6 +100,7 @@ export async function addToCart({
       await getAuthHeaders()
     )
 
+    await syncGiftItems(cart.id)
     revalidateTag("cart")
   } catch (error) {
     console.error('Error adding to cart:', error)
@@ -124,7 +126,8 @@ export async function updateLineItem({
 
   await sdk.store.cart
     .updateLineItem(cartId, lineId, { quantity }, {}, await getAuthHeaders())
-    .then(() => {
+    .then(async () => {
+      await syncGiftItems(cartId)
       revalidateTag("cart")
     })
     .catch(medusaError)
@@ -142,7 +145,8 @@ export async function deleteLineItem(lineId: string) {
 
   await sdk.store.cart
     .deleteLineItem(cartId, lineId, await getAuthHeaders())
-    .then(() => {
+    .then(async () => {
+      await syncGiftItems(cartId)
       revalidateTag("cart")
     })
     .catch(medusaError)
