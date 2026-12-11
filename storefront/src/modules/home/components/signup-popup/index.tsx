@@ -71,14 +71,17 @@ const SignupPopup: React.FC<SignupPopupProps> = ({ countryCode }) => {
 
         {/* Clickable image that leads to registration */}
         <div className="cursor-pointer" onClick={goToRegister}>
-          <Image 
-            src="/banner.png" 
-            alt="Welcome to NG Soccer Gloves" 
-            width={1000} 
-            height={1000} 
-            className="w-full h-auto max-h-[80vh]"
-            priority
-          />
+          {/* Only load the image once the popup opens (15s after landing) */}
+          {isOpen && (
+            <Image
+              src="/banner.png"
+              alt="Welcome to NG Soccer Gloves"
+              width={1000}
+              height={1000}
+              sizes="(max-width: 768px) 90vw, 600px"
+              className="w-full h-auto max-h-[80vh]"
+            />
+          )}
         </div>
       </div>
     </div>

@@ -51,7 +51,7 @@ const SaveSpot = () => {
       <div 
         className="relative rounded-xl overflow-hidden mx-auto bg-cover bg-center border border-gray-200 shadow-xl"
         style={{
-          backgroundImage: "url('/spot.png')",
+          backgroundImage: "url('/spot.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           maxWidth: "1000px",

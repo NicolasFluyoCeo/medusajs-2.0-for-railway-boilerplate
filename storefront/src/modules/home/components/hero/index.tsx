@@ -61,7 +61,10 @@ export default function HeroDiagonalRibbon() {
                   sizes="100vw"
                   quality={70}
                   // First slide is the page's largest paint: fetch it first.
-                  priority={index === 0}
+                  // (Not `priority`: its preload ignored `sizes` and made
+                  // browsers also download the 3840px version.)
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
                   className="object-cover"
                 />
               </div>
