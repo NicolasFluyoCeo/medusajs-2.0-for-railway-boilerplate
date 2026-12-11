@@ -18,14 +18,14 @@ importers:
         specifier: ^2.0.0
         version: 2.0.1(react-dom@19.2.4(react@19.2.4))(react-hook-form@7.54.2(react@19.2.4))(react@19.2.4)
       '@medusajs/js-sdk':
-        specifier: preview
-        version: 2.1.4-preview-20241227180154(awilix@8.0.1)
+        specifier: 2.4.0
+        version: 2.4.0(awilix@8.0.1)
       '@medusajs/types':
-        specifier: preview
-        version: 2.1.4-preview-20241227180154(awilix@8.0.1)
+        specifier: 2.4.0
+        version: 2.4.0(awilix@8.0.1)
       '@medusajs/ui':
-        specifier: preview
-        version: 4.0.3-preview-20241227180154(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.3.2)
+        specifier: 4.0.4
+        version: 4.0.4(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.3.2)
       '@meilisearch/instant-meilisearch':
         specifier: ^0.7.1
         version: 0.7.1
@@ -100,11 +100,11 @@ importers:
         specifier: ^7.17.5
         version: 7.26.0
       '@medusajs/client-types':
-        specifier: preview
-        version: 0.2.12-preview-20240505115807
+        specifier: 0.2.12
+        version: 0.2.12
       '@medusajs/ui-preset':
-        specifier: preview
-        version: 2.1.4-preview-20241227180154(tailwindcss@3.4.17)
+        specifier: 2.4.0
+        version: 2.4.0(tailwindcss@3.4.17)
       '@playwright/test':
         specifier: ^1.41.1
         version: 1.49.1
@@ -515,20 +515,20 @@ packages:
   '@jridgewell/trace-mapping@0.3.25':
     resolution: {integrity: sha512-vNk6aEwybGtawWmy/PzwnGDOjCkLWSD2wqvjGGAgOAwCGWySYXfYoxt00IJkTF+8Lb57DwOb3Aa0o9CApepiYQ==}
 
-  '@medusajs/client-types@0.2.12-preview-20240505115807':
-    resolution: {integrity: sha512-f7T/7WUAGOFfsNsjdCcVoWLlAqryaQB+hF0v/Dzst2hv+PdJGqHfHwTNdeK3ZYhUwzSQ8YdnCYsj9OEJR9SPiQ==}
+  '@medusajs/client-types@0.2.12':
+    resolution: {integrity: sha512-Qj7/uRaonxswzv28bWusdMQGGgVRVH6AvhppD5MhTeWDLLxHMyp8DkFjaRB7Z1yIqV+apBIGqapLUVR1IqoF8w==}
 
-  '@medusajs/icons@2.1.4-preview-20241227180154':
-    resolution: {integrity: sha512-WvgSe9TVNfhR6BH0r4bzCl/na3zQb/s/iqNlYHvj81JTK9j8w5sasoRmQmYPkt0rK/RtZ5/DHry4tSvu62jAcA==}
+  '@medusajs/icons@2.4.0':
+    resolution: {integrity: sha512-aV1IMycbSPuqFXtXFuU/KA/gNsgUc5EZ+TzQgNPaU7vOGEbUeYPrSSgD96SQijJ2CZpvV0Fs9CaLqEbVXQmmQQ==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
 
-  '@medusajs/js-sdk@2.1.4-preview-20241227180154':
-    resolution: {integrity: sha512-VTJoJOgZLYk3EU3foRTVaiuTcCSS98lQ4/DTpONJffERuwnt+bL2XC+nNHDQodYoHCPh2b0Vxg1+o3fgc20/0A==}
+  '@medusajs/js-sdk@2.4.0':
+    resolution: {integrity: sha512-DnXxDGnomVJ1/1HJVNBXk0ld4dvDyrKxCkn8RGZAMZ2EMpZ9jrs+KnCatVuu15ogFkdsRlW63gSvpV3aYhUC5w==}
     engines: {node: '>=20'}
 
-  '@medusajs/types@2.1.4-preview-20241227180154':
-    resolution: {integrity: sha512-oTcBNOAz06lrgPrVHkPMQyceUHhy80atbQKmGDuMXmvNA9olOnbJDrrryOYAaUw6sXAt2dXnra2vjrEV8mufdg==}
+  '@medusajs/types@2.4.0':
+    resolution: {integrity: sha512-G3KriSPhzg1NmD0p+CwBPwlsY68hQD7IModsL52iJHDo1DTuXT4fXA8cZzvk3a6pkbhfznaksD5sklNrwNknvw==}
     engines: {node: '>=20'}
     peerDependencies:
       awilix: ^8.0.1
@@ -540,13 +540,13 @@ packages:
       vite:
         optional: true
 
-  '@medusajs/ui-preset@2.1.4-preview-20241227180154':
-    resolution: {integrity: sha512-Lw7xEC+q0hZvysUT4Daglp+bIlKcI+jjW58esbzut1CEQenIvap0/99jmYRHau4boKHGEIQaD4tH8Ryc+PV5LQ==}
+  '@medusajs/ui-preset@2.4.0':
+    resolution: {integrity: sha512-eUy2kTJZyLN5k8jFZb+0BCPw7MbOySdsgmiV71z5q5rKPkYuH0F6iMC9dFWz4DS4U2HPyrowF0j2N5nQ+CBTDA==}
     peerDependencies:
       tailwindcss: '>=3.0.0'
 
-  '@medusajs/ui@4.0.3-preview-20241227180154':
-    resolution: {integrity: sha512-9cyL+R3kGKMjzx10hyJwyV4I8NXDvp4cSQgcXuM70jXj85icAC5GybhlNXv4Cwx4wM2ZW4QcJcypZYBvjaUf3w==}
+  '@medusajs/ui@4.0.4':
+    resolution: {integrity: sha512-ci3SBRcLHwJj45bpoYmVE/Lk/WupF3j2kEPzmmWKAmMlULLTPDvHjtCm6E6qJV4z8L1aD67KOqndMnOTVXuv/A==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0 || ^19.0.0-rc
       react-dom: ^18.0.0 || ^19.0.0 || ^19.0.0-rc
@@ -1642,11 +1642,22 @@ packages:
     peerDependencies:
       tailwindcss: '>=3.0.0 || >= 3.0.0-alpha.1 || >= 4.0.0-alpha.20'
 
+  '@tanstack/react-table@8.20.5':
+    resolution: {integrity: sha512-WEHopKw3znbUZ61s9i0+i9g8drmDo6asTWbrQh8Us63DAk/M0FkmIqERew6P71HI75ksZ2Pxyuf4vvKh9rAkiA==}
+    engines: {node: '>=12'}
+    peerDependencies:
+      react: '>=16.8'
+      react-dom: '>=16.8'
+
   '@tanstack/react-virtual@3.11.2':
     resolution: {integrity: sha512-OuFzMXPF4+xZgx8UzJha0AieuMihhhaWG0tCqpp6tDzlFwOmNBPYMuLOtMJ1Tr4pXLHmgjcWhG6RlknY2oNTdQ==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
+  '@tanstack/table-core@8.20.5':
+    resolution: {integrity: sha512-P9dF7XbibHph2PFRz8gfBKEXEY/HJPOhym8CHmjF8y3q5mWpKx9xtZapXQUWCgkqvsK0R46Azuz+VaxD4Xl+Tg==}
+    engines: {node: '>=12'}
 
   '@tanstack/virtual-core@3.11.2':
     resolution: {integrity: sha512-vTtpNt7mKCiZ1pwU9hfKPhpdVO2sVzFQsxoVBGtOSHxlrRRzYr8iQ2TlwbAcRYCcEiZ9ECAM8kBzH0v2+VzfKw==}
@@ -4540,15 +4551,15 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.0
 
-  '@medusajs/client-types@0.2.12-preview-20240505115807': {}
+  '@medusajs/client-types@0.2.12': {}
 
-  '@medusajs/icons@2.1.4-preview-20241227180154(react@19.2.4)':
+  '@medusajs/icons@2.4.0(react@19.2.4)':
     dependencies:
       react: 19.2.4
 
-  '@medusajs/js-sdk@2.1.4-preview-20241227180154(awilix@8.0.1)':
+  '@medusajs/js-sdk@2.4.0(awilix@8.0.1)':
     dependencies:
-      '@medusajs/types': 2.1.4-preview-20241227180154(awilix@8.0.1)
+      '@medusajs/types': 2.4.0(awilix@8.0.1)
       fetch-event-stream: 0.1.5
       qs: 6.13.1
     transitivePeerDependencies:
@@ -4556,20 +4567,20 @@ snapshots:
       - ioredis
       - vite
 
-  '@medusajs/types@2.1.4-preview-20241227180154(awilix@8.0.1)':
+  '@medusajs/types@2.4.0(awilix@8.0.1)':
     dependencies:
       awilix: 8.0.1
       bignumber.js: 9.1.2
 
-  '@medusajs/ui-preset@2.1.4-preview-20241227180154(tailwindcss@3.4.17)':
+  '@medusajs/ui-preset@2.4.0(tailwindcss@3.4.17)':
     dependencies:
       '@tailwindcss/forms': 0.5.9(tailwindcss@3.4.17)
       tailwindcss: 3.4.17
       tailwindcss-animate: 1.0.7(tailwindcss@3.4.17)
 
-  '@medusajs/ui@4.0.3-preview-20241227180154(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.3.2)':
+  '@medusajs/ui@4.0.4(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.3.2)':
     dependencies:
-      '@medusajs/icons': 2.1.4-preview-20241227180154(react@19.2.4)
+      '@medusajs/icons': 2.4.0(react@19.2.4)
       '@radix-ui/react-accordion': 1.2.0(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@radix-ui/react-alert-dialog': 1.1.1(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@radix-ui/react-avatar': 1.1.0(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -4585,6 +4596,7 @@ snapshots:
       '@radix-ui/react-switch': 1.1.0(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@radix-ui/react-tabs': 1.1.0(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@radix-ui/react-tooltip': 1.1.2(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@tanstack/react-table': 8.20.5(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       clsx: 1.2.1
       copy-to-clipboard: 3.3.3
       cva: 1.0.0-beta.1(typescript@5.3.2)
@@ -6103,11 +6115,19 @@ snapshots:
       mini-svg-data-uri: 1.4.4
       tailwindcss: 3.4.17
 
+  '@tanstack/react-table@8.20.5(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
+    dependencies:
+      '@tanstack/table-core': 8.20.5
+      react: 19.2.4
+      react-dom: 19.2.4(react@19.2.4)
+
   '@tanstack/react-virtual@3.11.2(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
     dependencies:
       '@tanstack/virtual-core': 3.11.2
       react: 19.2.4
       react-dom: 19.2.4(react@19.2.4)
+
+  '@tanstack/table-core@8.20.5': {}
 
   '@tanstack/virtual-core@3.11.2': {}
 
