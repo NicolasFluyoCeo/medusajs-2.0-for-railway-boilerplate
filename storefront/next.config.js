@@ -48,7 +48,10 @@ const nextConfig = {
   },
   images: {
     // Optimizaciones de imágenes para reducir memoria y mejorar rendimiento
-    formats: ['image/webp', 'image/avif'],
+    // WebP only: Cloudflare (free plan) caches one variant per URL and ignores
+    // `Vary: Accept`, so an AVIF cached for Chrome would reach browsers that
+    // can't decode it. WebP is supported by every current browser.
+    formats: ['image/webp'],
     // Uploaded images get a unique URL per file, so the optimized result for
     // a given URL never changes: let the browser and Cloudflare keep it 31 days.
     minimumCacheTTL: 2678400,
