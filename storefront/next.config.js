@@ -20,32 +20,8 @@ const nextConfig = {
   },
   // Configuración de compresión
   compress: true,
-  // Removido serverActions que no es compatible con Next.js 14.2.21
-  // Configuración de webpack para optimizar memoria
-  webpack: (config, { dev, isServer }) => {
-    // Optimizar chunks para mejor cache y menos memoria
-    if (!dev && !isServer) {
-      config.optimization.splitChunks = {
-        chunks: 'all',
-        cacheGroups: {
-          vendor: {
-            test: /[\\/]node_modules[\\/]/,
-            name: 'vendors',
-            chunks: 'all',
-            priority: 10,
-          },
-          common: {
-            minChunks: 2,
-            chunks: 'all',
-            name: 'common',
-            priority: 5,
-            reuseExistingChunk: true,
-          },
-        },
-      }
-    }
-    return config
-  },
+  // Default Next.js code splitting: a custom splitChunks used to force every
+  // node_modules package into one ~300 KB 'vendors' chunk loaded on all pages.
   images: {
     // Optimizaciones de imágenes para reducir memoria y mejorar rendimiento
     // WebP only: Cloudflare (free plan) caches one variant per URL and ignores

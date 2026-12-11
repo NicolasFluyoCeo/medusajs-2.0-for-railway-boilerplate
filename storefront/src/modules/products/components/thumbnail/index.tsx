@@ -41,15 +41,33 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
       )}
       data-testid={dataTestid}
     >
-      <ImageOrPlaceholder image={initialImage} size={size} />
+      <ImageOrPlaceholder
+        image={initialImage}
+        size={size}
+        isFeatured={isFeatured}
+      />
     </Container>
   )
 }
 
+// Rendered widths, so the browser downloads an image no larger than needed.
+// Grid breakpoints: small = 1024px, medium = 1280px (Medusa UI preset).
+const SIZES: Record<NonNullable<ThumbnailProps["size"]>, string> = {
+  small: "180px",
+  medium: "290px",
+  large: "440px",
+  square: "96px",
+  // Product grids: 2 columns, 3 from `small`, 4 from `medium`
+  full: "(max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 360px",
+}
+// Featured row on the home page: always 3 columns
+const FEATURED_SIZES = "(max-width: 1440px) 33vw, 480px"
+
 const ImageOrPlaceholder = ({
   image,
-  size,
-}: Pick<ThumbnailProps, "size"> & { image?: string }) => {
+  size = "small",
+  isFeatured,
+}: Pick<ThumbnailProps, "size" | "isFeatured"> & { image?: string }) => {
   return image ? (
     <Image
       src={image}
@@ -57,7 +75,7 @@ const ImageOrPlaceholder = ({
       className="absolute inset-0 object-cover object-center"
       draggable={false}
       quality={50}
-      sizes="(max-width: 576px) 280px, (max-width: 768px) 360px, (max-width: 992px) 480px, 800px"
+      sizes={isFeatured ? FEATURED_SIZES : SIZES[size]}
       fill
     />
   ) : (

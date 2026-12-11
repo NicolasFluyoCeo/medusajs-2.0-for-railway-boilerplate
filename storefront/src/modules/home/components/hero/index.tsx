@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image"
 import React, { useState } from "react";
 import { useGlove, gloveDetails } from "../../../../contexts/GloveContext";
 import { Orbitron, Rajdhani, Exo_2 } from "next/font/google";
@@ -53,10 +54,15 @@ export default function HeroDiagonalRibbon() {
                   }
                 `}
               >
-                <img
+                <Image
                   src={glove.image}
                   alt={glove.name}
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="100vw"
+                  quality={70}
+                  // First slide is the page's largest paint: fetch it first.
+                  priority={index === 0}
+                  className="object-cover"
                 />
               </div>
             ))}
