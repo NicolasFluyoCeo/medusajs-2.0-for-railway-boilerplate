@@ -49,7 +49,9 @@ const nextConfig = {
   images: {
     // Optimizaciones de imágenes para reducir memoria y mejorar rendimiento
     formats: ['image/webp', 'image/avif'],
-    minimumCacheTTL: 60,
+    // Uploaded images get a unique URL per file, so the optimized result for
+    // a given URL never changes: let the browser and Cloudflare keep it 31 days.
+    minimumCacheTTL: 2678400,
     dangerouslyAllowSVG: false,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
