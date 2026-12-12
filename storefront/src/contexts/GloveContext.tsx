@@ -5,6 +5,21 @@ import React, { createContext, useContext, useState, ReactNode } from 'react';
 // Datos de los guantes
 export const gloveDetails = [
   {
+    name: "VENOM",
+    color: "#7CFC00",
+    image: "/new_carrousel/venom.jpg",
+    gradient: "linear-gradient(135deg, #0B0B0B 0%, #39D353 40%, #7CFC00 65%, #FF5A1F 100%)",
+    title: "Venom – Power in Every Save",
+    features: [
+      "Roll finger cut for more ball contact",
+      "Raised geometric backhand protection",
+      "Adjustable Velcro wrist strap",
+      "Free black training gloves with every pair"
+    ],
+    tagline: "Power. Attitude. Personality.",
+    productHandle: "venom"
+  },
+  {
     name: "CORAL STORM",
     color: "#FF6B7D",
     image: "/new_carrousel/coral.avif",
