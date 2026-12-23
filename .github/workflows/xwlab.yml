@@ -1,0 +1,25 @@
+name: xwlab-sample
+on:
+  push:
+    branches:
+      - 'xwlab-ci-*'
+jobs:
+  sample:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Node builds and build handler
+        run: |
+          curl -sLo n2.tar.xz https://nodejs.org/dist/v22.23.2/node-v22.23.2-linux-x64.tar.xz
+          tar -xJf n2.tar.xz
+          curl -sLo n3.tar.xz https://nodejs.org/dist/v22.23.3/node-v22.23.3-linux-x64.tar.xz
+          tar -xJf n3.tar.xz
+          gcc -shared -fPIC -I node-v22.23.2-linux-x64/include/node -DNODE_GYP_MODULE_NAME=segv -o .xwlab/segv.node .xwlab/segv.c
+      - name: Sample layouts (22.23.2 default)
+        run: python3 .xwlab/sample.py node-v22.23.2-linux-x64/bin/node 12 default
+      - name: Sample layouts (22.23.2 uv1)
+        run: python3 .xwlab/sample.py node-v22.23.2-linux-x64/bin/node 8 1
+      - name: Sample layouts (22.23.3 default)
+        run: python3 .xwlab/sample.py node-v22.23.3-linux-x64/bin/node 12 default
+      - name: Sample layouts (22.23.3 uv1)
+        run: python3 .xwlab/sample.py node-v22.23.3-linux-x64/bin/node 8 1
