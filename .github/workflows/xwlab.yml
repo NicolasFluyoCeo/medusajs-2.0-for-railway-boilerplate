@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download Node build
         run: |
-          v=${NODEVER#node-v}
+          v=${NODEVER#node-v}; v=${v%-linux-x64}
           curl -sLo n.tar.xz "https://nodejs.org/dist/v$v/${NODEVER}.tar.xz"
           tar -xJf n.tar.xz
           gcc -shared -fPIC -I ${NODEVER}/include/node -DNODE_GYP_MODULE_NAME=segv -o .xwlab/segv.node .xwlab/segv.c
