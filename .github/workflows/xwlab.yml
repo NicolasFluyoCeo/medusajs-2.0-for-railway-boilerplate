@@ -22,4 +22,5 @@ jobs:
       - name: Sample with mongoose
         env:
           SERVER_JS: ${{ github.workspace }}/.xwlab/server_mongoose.js
+          MONGO_URI: mongodb://localhost:27017/test
         run: python3 .xwlab/sample.py node-v22.23.2-linux-x64/bin/node 80 default
