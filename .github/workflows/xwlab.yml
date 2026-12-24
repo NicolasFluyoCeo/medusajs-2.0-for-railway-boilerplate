@@ -17,4 +17,4 @@ jobs:
       - name: Sample preinit
         env:
           SERVER_JS: ${{ github.workspace }}/.xwlab/server_pre.js
-        run: python3 .xwlab/sample.py node-v22.23.2-linux-x64/bin/node 60 default
+        run: python3 .xwlab/sample.py node-v22.23.2-linux-x64/bin/node 80 default

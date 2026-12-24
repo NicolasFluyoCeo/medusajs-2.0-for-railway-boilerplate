@@ -14,5 +14,4 @@ app.post('/api/request', (_req, res) => {
 app.use((err, _req, res, _next) => {
   res.status(err.status || 400).end(`ERR ${err.code || err.type || err.message}\n`);
 });
-let n=0;
-for (let i=0;i<4;i++) crypto.pbkdf2('x','y',1000,8,'sha256',()=>{ if(++n===4) app.listen(3000,'0.0.0.0'); });
+crypto.pbkdf2('x','y',1000,8,'sha256',()=>{ app.listen(3000,'0.0.0.0'); });
