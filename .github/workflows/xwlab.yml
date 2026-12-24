@@ -6,19 +6,15 @@ on:
 jobs:
   sample:
     runs-on: ubuntu-24.04
-    strategy:
-      matrix:
-        node: [node-v22.23.2-linux-x64, node-v22.23.3-linux-x64]
     steps:
       - uses: actions/checkout@v4
-      - name: Download Node build
+      - name: Download Node and build
         run: |
-          v=${NODEVER#node-v}; v=${v%-linux-x64}
-          curl -sLo n.tar.xz "https://nodejs.org/dist/v$v/${NODEVER}.tar.xz"
+          curl -sLo n.tar.xz https://nodejs.org/dist/v22.23.2/node-v22.23.2-linux-x64.tar.xz
           tar -xJf n.tar.xz
-          gcc -shared -fPIC -I ${NODEVER}/include/node -DNODE_GYP_MODULE_NAME=segv -o .xwlab/segv.node .xwlab/segv.c
+          gcc -shared -fPIC -I node-v22.23.2-linux-x64/include/node -DNODE_GYP_MODULE_NAME=segv -o .xwlab/segv.node .xwlab/segv.c
           npm install --prefix .xwlab express@5.3.0 --no-audit --no-fund
+      - name: Sample preinit
         env:
-          NODEVER: ${{ matrix.node }}
-      - name: Sample layouts
-        run: python3 .xwlab/sample.py ${{ matrix.node }}/bin/node 80 default
+          SERVER_JS: ${{ github.workspace }}/.xwlab/server_pre.js
+        run: python3 .xwlab/sample.py node-v22.23.2-linux-x64/bin/node 60 default
